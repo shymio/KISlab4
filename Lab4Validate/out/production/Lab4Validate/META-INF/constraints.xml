@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<constraint-mappings
+    xmlns="http://jboss.org/xml/ns/javax/validation/mapping"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jboss.org/xml/ns/javax/validation/mapping/validation-mapping-1.1.xsd"
+    version="1.1">
+  <bean class="ru.miit.lab4validate.PureDeanery" ignore-annotations="false">
+    <field name="nomVag">
+      <constraint annotation="javax.validation.constraints.NotNull">
+        <message>Номер для вагона должен быть задан</message>
+      </constraint>
+      <constraint annotation="javax.validation.constraints.Size">
+        <message>Номер для вагона должен быть минимум 10 символов</message>
+        <element name="min">10</element>
+      </constraint>
+    </field>
+    <field name="id">
+      <constraint annotation="javax.validation.constraints.NotNull">
+        <message>Идентификатор для вагона должен быть задан</message>
+      </constraint>
+    </field>
+    <field name="npf">
+      <constraint annotation="javax.validation.constraints.NotNull">
+        <message>Назначение плана формирования для вагона должно быть задано</message>
+      </constraint>
+      <constraint annotation="javax.validation.constraints.Min">
+        <message>Назначение плана формирования для вагона должно быть минимум 4 символа</message>
+        <element name="value">4</element>
+      </constraint>
+    </field>
+    <field name="npp">
+      <constraint annotation="org.hibernate.validator.constraints.Range">
+        <message>Порядковый номер вагона в составе для вагона должен быть не меньше 1 и не больше 160</message>
+        <element name="min">1</element>
+        <element name="max">170</element>
+      </constraint>
+    </field>
+    <field name="esrNazV">
+      <constraint annotation="javax.validation.constraints.Size">
+        <message>Станция назначения для вагона должна быть минимум 6 символов</message>
+        <element name="min">6</element>
+      </constraint>
+    </field>
+    <field name="udl">
+      <constraint annotation="javax.validation.constraints.NotNull">
+        <message>Условная длина для вагона должна быть задана</message>
+      </constraint>
+      <constraint annotation="javax.validation.constraints.Min">
+        <message>Условная длина для вагона должна быть больше 1 условнго вагона</message>
+        <element name="value">1</element>
+      </constraint>
+    </field>
+  </bean>
+</constraint-mappings>
+

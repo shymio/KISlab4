@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<constraint-mappings
+        xmlns="http://jboss.org/xml/ns/javax/validation/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://jboss.org/xml/ns/javax/validation/mapping validation-mapping-1.1.xsd"
+        version="1.1">
+
+    <bean class="ru.miit.lab4validate.PureDeanery" ignore-annotations="false">
+        <field name="name">
+            <constraint annotation="javax.validation.constraints.NotNull">
+                <message>Название деканата не может быть пустым</message>
+            </constraint>
+            <constraint annotation="javax.validation.constraints.Size">
+                <message>Название деканата должно быть от 5 до 100 символов</message>
+                <element name="min">5</element>
+                <element name="max">100</element>
+            </constraint>
+            <constraint annotation="javax.validation.constraints.Pattern">
+                <message>Название деканата должно содержать только русские буквы, пробелы и дефисы</message>
+                <element name="regexp">^[А-Яа-яЁё\s\-]+$</element>
+            </constraint>
+        </field>
+
+        <field name="code">
+            <constraint annotation="javax.validation.constraints.NotNull">
+                <message>Код деканата не может быть пустым</message>
+            </constraint>
+            <constraint annotation="javax.validation.constraints.Pattern">
+                <message>Код деканата должен быть в формате: D001</message>
+                <element name="regexp">^D\d{3}$</element>
+            </constraint>
+        </field>
+
+        <field name="faculty">
+            <constraint annotation="javax.validation.constraints.NotNull">
+                <message>Факультет не может быть пустым</message>
+            </constraint>
+            <constraint annotation="javax.validation.constraints.Size">
+                <message>Название факультета должно быть от 3 до 50 символов</message>
+                <element name="min">3</element>
+                <element name="max">50</element>
+            </constraint>
+        </field>
+
+        <field name="staffCount">
+            <constraint annotation="javax.validation.constraints.Min">
+                <message>Количество сотрудников должно быть не менее 1</message>
+                <element name="value">1</element>
+            </constraint>
+            <constraint annotation="javax.validation.constraints.Max">
+                <message>Количество сотрудников не может превышать 50</message>
+                <element name="value">50</element>
+            </constraint>
+        </field>
+
+        <field name="email">
+            <constraint annotation="org.hibernate.validator.constraints.Email">
+                <message>Email деканата должен быть корректным</message>
+            </constraint>
+        </field>
+
+        <field name="phone">
+            <constraint annotation="javax.validation.constraints.Pattern">
+                <message>Телефон должен быть в формате: +7(999)123-45-67</message>
+                <element name="regexp">^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$</element>
+            </constraint>
+        </field>
+
+        <field name="area">
+            <constraint annotation="javax.validation.constraints.Min">
+                <message>Площадь помещения должна быть не менее 100 кв.м.</message>
+                <element name="value">100</element>
+            </constraint>
+        </field>
+    </bean>
+</constraint-mappings>
